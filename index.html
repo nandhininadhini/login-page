@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signup Login Upload</title><style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #6a85f1, #a777e3);
+}
+
+.container {
+  width: 320px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 20px;
+  background: #ff7a95;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.link {
+  margin-top: 12px;
+  color: #6a85f1;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.page {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+</style></head>
+<body><!-- Signup Page --><div class="container page active" id="signupPage">
+  <h2>Create Account</h2>
+  <input type="text" placeholder="Username" id="signupUser" />
+  <input type="email" placeholder="Email" id="signupEmail" />
+  <input type="password" placeholder="Password" id="signupPass" />
+  <button onclick="signup()">Signup</button>
+  <div class="link" onclick="showPage('loginPage')">Already have account?</div>
+</div><!-- Login Page --><div class="container page" id="loginPage">
+  <h2>Login</h2>
+  <input type="text" placeholder="Username" id="loginUser" />
+  <input type="password" placeholder="Password" id="loginPass" />
+  <button onclick="login()">Login</button>
+  <div class="link" onclick="showPage('signupPage')">Create new account</div>
+</div><!-- Upload Page --><div class="container page" id="uploadPage">
+  <h2>Upload File</h2>
+  <input type="file" />
+  <button onclick="alert('File Uploaded (Demo)')">Upload</button>
+</div><script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+
+function signup() {
+  let user = document.getElementById('signupUser').value;
+  let pass = document.getElementById('signupPass').value;
+
+  localStorage.setItem('username', user);
+  localStorage.setItem('password', pass);
+
+  alert('Signup successful');
+  showPage('loginPage');
+}
+
+function login() {
+  let user = document.getElementById('loginUser').value;
+  let pass = document.getElementById('loginPass').value;
+
+  let savedUser = localStorage.getItem('username');
+  let savedPass = localStorage.getItem('password');
+
+  if(user === savedUser && pass === savedPass) {
+    showPage('uploadPage');
+  } else {
+    alert('Invalid Login');
+  }
+}
+</script></body>
+</html>
